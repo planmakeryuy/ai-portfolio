@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, logs } from '../data/projects';
+
+const categories = [
+  { key: 'all', label: '全部' },
+  { key: 'web', label: '网页' },
+  { key: 'automation', label: '自动化' },
+  { key: 'writing', label: '写作' },
+];
+---
+
+<Base title="AI 手作集 · 个人作品集">
+  <!-- Hero -->
+  <section class="grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-muted">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#7c9a6d]"></span>
+        个人作品集 · 持续更新中
+      </p>
+      <h1 class="mt-6 font-serif text-4xl font-semibold leading-[1.2] tracking-tight sm:text-5xl">
+        把 AI 当队友，<br />
+        把想法<span class="text-clay">做成东西</span>。
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-7 text-muted">
+        这里记录我用 AI 做过的小项目、小工具和小实验。每一个作品都写了用了什么、怎么做的、踩了什么坑，方便自己回头翻，也希望对你有用。
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#works" class="rounded-xl bg-clay px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-clay/90">
+          看看作品 →
+        </a>
+        <a href="#about" class="rounded-xl border border-line bg-surface/60 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-surface">
+          关于我
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-3 -z-10 rounded-3xl bg-clay/10 blur-2xl"></div>
+      <div class="rounded-3xl border border-line bg-surface/85 p-6 shadow-sm backdrop-blur">
+        <div class="flex items-center gap-2 font-mono text-xs text-muted">
+          <span class="h-2.5 w-2.5 rounded-full bg-clay/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#d9a55e]/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#8fa37e]/70"></span>
+          <span class="ml-2">~ / now</span>
+        </div>
+        <div class="mt-5 space-y-4 font-mono text-sm">
+          <p><span class="text-clay">$</span> 用 AI 做了点什么</p>
+          <p class="text-muted">→ 写下来，放上来，继续折腾</p>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-5 text-center">
+          <div>
+            <p class="font-serif text-2xl font-semibold">{projects.length}</p>
+            <p class="mt-1 text-xs text-muted">个作品</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-semibold">{new Set(projects.flatMap((p) => p.tools)).size}</p>
+            <p class="mt-1 text-xs text-muted">种 AI 工具</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-semibold">2026</p>
+            <p class="mt-1 text-xs text-muted">开始记录</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works" class="scroll-mt-24 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs tracking-wider text-clay">WORKS</p>
+        <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">作品</h2>
+        <p class="mt-2 text-sm text-muted">用 AI 做出来的东西，不全是正经项目。</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
+        {categories.map((c) => (
+          <button
+            type="button"
+            data-filter={c.key}
+            class:list={[
+              'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
+              c.key === 'all'
+                ? 'border-ink bg-ink text-canvas'
+                : 'border-line bg-surface text-muted hover:border-clay/50 hover:text-ink',
+            ]}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="project-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => (
+        <article
+          data-category={p.category}
+          class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-clay/40 hover:shadow-md"
+        >
+          <div class:list={['relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br', p.cover]}>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px] opacity-60"></div>
+            <span class="relative grid h-16 w-16 place-items-center rounded-2xl bg-white/40 text-4xl backdrop-blur-sm transition duration-300 group-hover:scale-110">{p.emoji}</span>
+            <span class="absolute left-3 top-3 rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-ink backdrop-blur">
+              {p.status}
+            </span>
+            {p.featured && (
+              <span class="absolute right-3 top-3 rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] font-medium text-ink backdrop-blur">
+                精选
+              </span>
+            )}
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="font-mono text-[11px] text-muted">{p.date} · {p.categoryLabel}</p>
+            <h3 class="mt-2 text-lg font-semibold tracking-tight group-hover:text-clay">{p.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-6 text-muted">{p.summary}</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {p.tags.map((t) => (
+                <span class="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted">{t}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Log -->
+  <section id="log" class="scroll-mt-24 py-16">
+    <p class="font-mono text-xs tracking-wider text-clay">LOG</p>
+    <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">最近在做什么</h2>
+    <ol class="mt-8 space-y-6 border-l border-line pl-6">
+      {logs.map((l) => (
+        <li class="relative">
+          <span class="absolute -left-[1.9rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-clay"></span>
+          <p class="font-mono text-xs text-muted">{l.date}</p>
+          <p class="mt-1.5 text-sm leading-6 text-ink">{l.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="scroll-mt-24 pb-8">
+    <p class="font-mono text-xs tracking-wider text-clay">ABOUT</p>
+    <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">关于</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr]">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="text-sm leading-7 text-muted">
+          喜欢把脑子里冒出来的小想法做出来，AI 让我这种只会想不会写的人也能动手。这里放的都是做完或者正在做的成果，做得不完美，但每个都是真的用过、试过的。
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {['DeepSeek', 'Claude Code', 'Claude', 'GPT', 'Cursor'].map((t) => (
+            <span class="rounded-lg border border-line px-2.5 py-1 font-mono text-xs text-muted">{t}</span>
+          ))}
+        </div>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="font-mono text-xs text-muted">找到我</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a class="text-clay transition hover:text-clay/80" href="https://github.com/planmakeryuy">GitHub ↗</a></li>
+          <li><a class="text-clay transition hover:text-clay/80" href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('#project-grid [data-category]');
+    const active = ['border-ink', 'bg-ink', 'text-canvas'];
+    const idle = ['border-line', 'bg-surface', 'text-muted'];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.classList.remove(...active, ...idle);
+          b.classList.add(...(on ? active : idle));
+        });
+        cards.forEach((card) => {
+          const show = key === 'all' || card.getAttribute('data-category') === key;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+</script>
