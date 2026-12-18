@@ -5,6 +5,7 @@ import { projects, logs } from '../data/projects';
 const categories = [
   { key: 'all', label: '全部' },
   { key: 'web', label: '网页' },
+  { key: 'app', label: '应用' },
   { key: 'automation', label: '自动化' },
   { key: 'writing', label: '写作' },
 ];
@@ -119,6 +120,15 @@ const categories = [
                 <span class="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted">{t}</span>
               ))}
             </div>
+            {p.downloadUrl && (
+              <a
+                href={p.downloadUrl}
+                download
+                class="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-clay px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-clay/90"
+              >
+                {p.downloadLabel ?? '下载'}
+              </a>
+            )}
           </div>
         </article>
       ))}
